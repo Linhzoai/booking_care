@@ -1,0 +1,114 @@
+<div class="container my-5">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h2 class="fw-bold text-dark">Danh sách người dùng</h2>
+      <p class="text-muted">Quản lý thông tin người dùng trong hệ thống</p>
+    </div>
+    <div class="col-md-4 text-end">
+      <a href="/create-user" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-2"></i>Thêm người dùng
+      </a>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th class="text-center" style="width: 60px;">STT</th>
+              <th style="width: 80px;">Ảnh</th>
+              <th>Họ và tên</th>
+              <th>Email</th>
+              <th class="text-center" style="width: 100px;">Giới tính</th>
+              <th class="text-center" style="width: 100px;">Quyền</th>
+              <th class="text-center" style="width: 150px;">Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each users}}
+              <tr>
+                <td class="text-center fw-semibold">{{sum @index 1}}</td>
+                <td>
+                  <img
+                    src="/images/{{this.image}}"
+                    alt="{{this.firstName}}"
+                    class="rounded-circle"
+                    style="width: 45px; height: 45px; object-fit: cover;"
+                  />
+                </td>
+                <td>
+                  <div class="fw-semibold">{{this.firstName}}
+                    {{this.lastName}}</div>
+                </td>
+                <td class="text-muted">{{this.email}}</td>
+                <td class="text-center">
+                  {{#if (eq this.gender 1)}}
+                    <span class="badge bg-primary">Nam</span>
+                  {{else}}
+                    <span class="badge bg-info">Nữ</span>
+                  {{/if}}
+                </td>
+                <td class="text-center">
+                  {{#if (eq this.roleId "R1")}}
+                    <span class="badge bg-danger">Admin</span>
+                  {{else if (eq this.roleId "R2")}}
+                    <span class="badge bg-success">Bác sĩ</span>
+                  {{else}}
+                    <span class="badge bg-secondary">Bệnh nhân</span>
+                  {{/if}}
+                </td>
+                <td class="text-center">
+                  <a
+                    href="/update-user/{{this.id}}"
+                    class="btn btn-sm btn-outline-primary me-1"
+                    title="Sửa"
+                  >
+                    <i class="bi bi-pencil-square"></i>
+                  </a>
+                  <a
+                    href="delete-user/{{this.id}}"
+                    class="btn btn-sm btn-outline-danger btnDelete"
+                    title="Xóa"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </a>
+
+                </td>
+              </tr>
+            {{else}}
+              <tr>
+                <td colspan="7" class="text-center py-5 text-muted">
+                  <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                  <p class="mt-3">Không có dữ liệu người dùng</p>
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+      const btnDelete = document.querySelectorAll(".btnDelete");
+      btnDelete.forEach(function(btn){
+          btn.addEventListener('click', function(e){
+              e.preventDefault();
+              if(!confirm('Bạn có chắc muốn xóa người dùng này?')){
+                  return;
+              }
+              this.href = this.href + "?_method=DELETE";
+              const form = document.createElement('form');
+              form.method = 'POST';
+              form.action = this.href;
+              document.body.appendChild(form);
+              form.submit();
+          })
+      })
+  });
+</script>
